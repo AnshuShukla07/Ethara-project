@@ -99,19 +99,18 @@ export default function UsersPage() {
   return (
     <div className="space-y-5 max-w-[1400px]">
 
-      {/* ── Toolbar ──────────────────────────────────────────────────────── */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
           <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
           <input
-            className="w-full bg-slate-900 border border-slate-800/60 hover:border-slate-700 text-slate-100 rounded-xl pl-10 pr-4 py-2.5 text-sm placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-primary-500/40 focus:border-primary-500/50 transition-all"
+            className="input pl-10"
             placeholder="Search by name or email…"
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
           />
         </div>
         <select
-          className="bg-slate-900 border border-slate-800/60 hover:border-slate-700 text-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/40 transition-all appearance-none w-full sm:w-40"
+          className="input pr-8 appearance-none w-full sm:w-40"
           value={roleFilter}
           onChange={(e) => { setRoleFilter(e.target.value); setPage(1); }}
         >
@@ -122,12 +121,12 @@ export default function UsersPage() {
       </div>
 
       {/* ── Table ────────────────────────────────────────────────────────── */}
-      <div className="bg-slate-900 border border-slate-800/60 rounded-2xl overflow-hidden">
+      <div className="card !p-0 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-slate-800/60 bg-slate-900/80">
-                <th className="text-left text-[11px] font-semibold text-slate-500 uppercase tracking-widest px-5 py-3.5">
+              <tr className="border-b border-slate-800/60 bg-slate-950/60">
+                <th className="text-left text-[11px] font-semibold text-slate-400 uppercase tracking-widest px-5 py-3.5">
                   User
                 </th>
                 <th className="text-left text-[11px] font-semibold text-slate-500 uppercase tracking-widest px-5 py-3.5">

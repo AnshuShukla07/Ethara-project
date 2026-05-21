@@ -26,17 +26,17 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md' })
       <div
         className={`
           relative w-full ${sizes[size]}
-          bg-slate-900 border border-slate-700/60
-          rounded-2xl shadow-2xl shadow-black/60
-          flex flex-col max-h-[90vh]
+          bg-slate-950/90 backdrop-blur-xl border border-slate-800/80
+          rounded-2xl shadow-cyber-card
+          flex flex-col max-h-[90vh] z-10
         `}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800/60 flex-shrink-0">
-          <h2 className="text-base font-semibold text-white">{title}</h2>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-900 flex-shrink-0">
+          <h2 className="text-base font-display font-bold text-white">{title}</h2>
           <button
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all"
+            className="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-900 border border-transparent hover:border-slate-850 transition-all"
             aria-label="Close"
           >
             <X size={16} />
@@ -44,7 +44,7 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md' })
         </div>
 
         {/* Scrollable content */}
-        <div className="p-6 overflow-y-auto">{children}</div>
+        <div className="p-6 overflow-y-auto z-20">{children}</div>
       </div>
     </div>
   );

@@ -18,9 +18,9 @@ export default function TaskCard({ task, onEdit, onDelete, canEdit, canDelete })
   return (
     <div
       className={`
-        group relative bg-slate-900 border border-slate-800/60 border-l-2 ${priorityBorder}
-        rounded-xl p-4 hover:border-slate-700 hover:shadow-lg hover:shadow-black/20
-        hover:-translate-y-0.5 transition-all duration-200
+        group relative bg-slate-900/45 backdrop-blur-md border border-slate-800/60 border-l-2 ${priorityBorder}
+        rounded-xl p-4 shadow-cyber-card transition-all duration-300 hover:border-slate-700/60
+        hover:shadow-purple-900/10 hover:-translate-y-0.5
       `}
     >
       {/* overdue warning strip */}

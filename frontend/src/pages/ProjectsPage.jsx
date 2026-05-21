@@ -15,14 +15,14 @@ import ProjectForm from '../components/Projects/ProjectForm';
 /* skeleton card */
 function ProjectSkeleton() {
   return (
-    <div className="bg-slate-900 border border-slate-800/60 rounded-2xl p-5 animate-pulse">
-      <div className="h-1 w-full bg-slate-800 rounded-full mb-4" />
-      <div className="h-4 bg-slate-800 rounded w-3/4 mb-2" />
-      <div className="h-3 bg-slate-800 rounded w-full mb-1" />
-      <div className="h-3 bg-slate-800 rounded w-2/3 mb-4" />
+    <div className="glass-panel rounded-2xl p-5 animate-pulse shadow-cyber-card">
+      <div className="h-1 w-full bg-slate-800/50 rounded-full mb-4" />
+      <div className="h-4 bg-slate-800/50 rounded w-3/4 mb-2" />
+      <div className="h-3 bg-slate-800/50 rounded w-full mb-1" />
+      <div className="h-3 bg-slate-800/50 rounded w-2/3 mb-4" />
       <div className="flex gap-2">
-        <div className="h-3 bg-slate-800 rounded w-16" />
-        <div className="h-3 bg-slate-800 rounded w-16" />
+        <div className="h-3 bg-slate-800/50 rounded w-16" />
+        <div className="h-3 bg-slate-800/50 rounded w-16" />
       </div>
     </div>
   );
@@ -87,7 +87,7 @@ export default function ProjectsPage() {
         <div className="relative flex-1">
           <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
           <input
-            className="w-full bg-slate-900 border border-slate-800/60 hover:border-slate-700 text-slate-100 rounded-xl pl-10 pr-4 py-2.5 text-sm placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-primary-500/40 focus:border-primary-500/50 transition-all"
+            className="input pl-10"
             placeholder="Search projects…"
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
@@ -97,7 +97,7 @@ export default function ProjectsPage() {
         <div className="relative">
           <SlidersHorizontal size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
           <select
-            className="bg-slate-900 border border-slate-800/60 hover:border-slate-700 text-slate-300 rounded-xl pl-9 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/40 transition-all appearance-none w-full sm:w-44"
+            className="input pl-9 pr-8 appearance-none w-full sm:w-44"
             value={statusFilter}
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
           >
@@ -112,7 +112,7 @@ export default function ProjectsPage() {
         {isAdmin && (
           <button
             onClick={openCreate}
-            className="flex items-center justify-center gap-2 bg-gradient-to-r from-primary-600 to-violet-600 hover:from-primary-500 hover:to-violet-500 text-white font-semibold text-sm rounded-xl px-4 py-2.5 shadow-lg shadow-primary-900/30 transition-all duration-200 whitespace-nowrap active:scale-[0.98]"
+            className="btn-primary py-2.5 px-4 font-semibold shadow-lg shadow-primary-900/20 active:scale-[0.98] transition-all duration-200"
           >
             <Plus size={15} />
             New Project
@@ -126,12 +126,12 @@ export default function ProjectsPage() {
           {Array.from({ length: 6 }).map((_, i) => <ProjectSkeleton key={i} />)}
         </div>
       ) : projects.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 bg-slate-900 border border-slate-800/60 rounded-2xl">
-          <div className="w-16 h-16 bg-slate-800 rounded-2xl flex items-center justify-center mb-4">
-            <FolderKanban size={28} className="text-slate-600" />
+        <div className="flex flex-col items-center justify-center py-20 card">
+          <div className="w-16 h-16 bg-slate-950/60 border border-slate-850 rounded-2xl flex items-center justify-center mb-4 shadow-cyan-glow/10">
+            <FolderKanban size={28} className="text-primary-400" />
           </div>
-          <p className="text-slate-300 font-semibold text-base">No projects found</p>
-          <p className="text-slate-500 text-sm mt-1 text-center max-w-xs">
+          <p className="text-slate-200 font-semibold text-base">No projects found</p>
+          <p className="text-slate-500 text-sm mt-1 text-center max-w-xs leading-relaxed">
             {isAdmin
               ? 'Create your first project to start organising your team\'s work.'
               : 'You haven\'t been added to any projects yet.'}
@@ -139,7 +139,7 @@ export default function ProjectsPage() {
           {isAdmin && (
             <button
               onClick={openCreate}
-              className="mt-5 flex items-center gap-2 bg-primary-600 hover:bg-primary-500 text-white text-sm font-semibold rounded-xl px-4 py-2 transition-all"
+              className="mt-5 btn-primary py-2 px-4 text-sm font-semibold shadow-md active:scale-[0.98] transition-all"
             >
               <Plus size={14} /> Create project
             </button>
@@ -152,7 +152,7 @@ export default function ProjectsPage() {
               <div
                 key={project._id}
                 onClick={() => navigate('/projects/' + project._id)}
-                className="group relative bg-slate-900 border border-slate-800/60 rounded-2xl p-5 cursor-pointer hover:border-slate-700 hover:shadow-xl hover:shadow-black/20 hover:-translate-y-1 transition-all duration-200 overflow-hidden"
+                className="group relative card cursor-pointer overflow-hidden"
               >
                 {/* color accent bar */}
                 <div
@@ -161,7 +161,7 @@ export default function ProjectsPage() {
                 />
                 {/* subtle color glow */}
                 <div
-                  className="absolute -top-8 -right-8 w-24 h-24 rounded-full opacity-5 blur-2xl"
+                  className="absolute -top-8 -right-8 w-24 h-24 rounded-full opacity-10 blur-2xl transition-all duration-300 group-hover:scale-110"
                   style={{ background: project.color }}
                 />
 
@@ -189,18 +189,18 @@ export default function ProjectsPage() {
                 )}
 
                 {/* Stats row */}
-                <div className="flex items-center gap-3 text-xs text-slate-500 mb-4">
-                  <span className="flex items-center gap-1.5 bg-slate-800/60 px-2 py-1 rounded-lg">
-                    <CheckSquare size={11} className="text-slate-400" />
+                <div className="flex items-center gap-3 text-xs text-slate-400 mb-4">
+                  <span className="flex items-center gap-1.5 bg-slate-950/40 border border-slate-800/40 px-2 py-1 rounded-lg text-slate-300">
+                    <CheckSquare size={11} className="text-primary-400" />
                     {project.taskCounts?.total || 0} tasks
                   </span>
-                  <span className="flex items-center gap-1.5 bg-slate-800/60 px-2 py-1 rounded-lg">
-                    <Users size={11} className="text-slate-400" />
+                  <span className="flex items-center gap-1.5 bg-slate-950/40 border border-slate-800/40 px-2 py-1 rounded-lg text-slate-300">
+                    <Users size={11} className="text-cyan-400" />
                     {project.members?.length || 0}
                   </span>
                   {project.deadline && (
-                    <span className="flex items-center gap-1.5 bg-slate-800/60 px-2 py-1 rounded-lg">
-                      <Calendar size={11} className="text-slate-400" />
+                    <span className="flex items-center gap-1.5 bg-slate-950/40 border border-slate-800/40 px-2 py-1 rounded-lg text-slate-300">
+                      <Calendar size={11} className="text-violet-400" />
                       {format(new Date(project.deadline), 'MMM d')}
                     </span>
                   )}
@@ -209,16 +209,17 @@ export default function ProjectsPage() {
                 {/* Task progress bar */}
                 {project.taskCounts?.total > 0 && (
                   <div className="mb-4">
-                    <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div className="h-1.5 bg-slate-950/60 border border-slate-850 rounded-full overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-500"
                         style={{
                           width: Math.round((project.taskCounts.completed / project.taskCounts.total) * 100) + '%',
                           background: project.color,
+                          boxShadow: `0 0 8px ${project.color}`,
                         }}
                       />
                     </div>
-                    <p className="text-[10px] text-slate-600 mt-1">
+                    <p className="text-[10px] text-slate-500 mt-1">
                       {project.taskCounts.completed}/{project.taskCounts.total} completed
                     </p>
                   </div>
@@ -231,13 +232,13 @@ export default function ProjectsPage() {
                       <div
                         key={m._id}
                         title={m.name}
-                        className="w-7 h-7 rounded-full bg-gradient-to-br from-primary-500 to-violet-600 border-2 border-slate-900 flex items-center justify-center text-[10px] font-bold text-white shadow-sm"
+                        className="w-7 h-7 rounded-full bg-gradient-to-br from-primary-500 to-violet-600 border-2 border-slate-950 flex items-center justify-center text-[10px] font-bold text-white shadow-sm"
                       >
                         {m.name?.charAt(0).toUpperCase()}
                       </div>
                     ))}
                     {project.members?.length > 4 && (
-                      <div className="w-7 h-7 rounded-full bg-slate-700 border-2 border-slate-900 flex items-center justify-center text-[10px] text-slate-300 font-medium">
+                      <div className="w-7 h-7 rounded-full bg-slate-950 border-2 border-slate-850 flex items-center justify-center text-[10px] text-slate-300 font-medium">
                         +{project.members.length - 4}
                       </div>
                     )}

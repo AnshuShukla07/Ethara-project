@@ -129,8 +129,8 @@ export default function LoginPage() {
       label:       'Member',
       description: 'Work on tasks',
       icon:        UserCircle2,
-      gradient:    'bg-gradient-to-br from-emerald-500 to-teal-600',
-      ring:        'focus:ring-emerald-500 ring-2 ring-emerald-500/60',
+      gradient:    'bg-gradient-to-br from-cyber-cyan to-teal-600',
+      ring:        'focus:ring-cyber-cyan ring-2 ring-cyber-cyan/60',
     },
   ];
 
@@ -142,23 +142,23 @@ export default function LoginPage() {
   /* ── END NEW STATE ───────────────────────────────────────────────────── */
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-[#030712] flex items-center justify-center p-4 relative overflow-hidden">
 
       {/* ── Ambient background blobs ──────────────────────────────────────── */}
       <div className="pointer-events-none select-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-primary-600/20 rounded-full blur-[120px]" />
-        <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-violet-600/15 rounded-full blur-[120px]" />
+        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-[#9333ea]/15 rounded-full blur-[140px]" />
+        <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-[#06b6d4]/10 rounded-full blur-[140px]" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-indigo-500/10 rounded-full blur-[80px]" />
         {/* role-reactive glow — shifts color based on selection */}
         <div
           className={`
             absolute top-1/3 left-1/2 -translate-x-1/2 w-[400px] h-[200px] rounded-full blur-[100px]
             transition-all duration-700 pointer-events-none
-            ${selectedRole === 'admin' ? 'bg-primary-600/10' : 'bg-emerald-600/10'}
+            ${selectedRole === 'admin' ? 'bg-primary-600/10' : 'bg-[#06b6d4]/10'}
           `}
         />
         <div
-          className="absolute inset-0 opacity-[0.03]"
+          className="absolute inset-0 opacity-[0.015]"
           style={{
             backgroundImage:
               'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)',
@@ -168,32 +168,33 @@ export default function LoginPage() {
       </div>
 
       {/* ── Main card ─────────────────────────────────────────────────────── */}
-      <div className="relative w-full max-w-5xl flex rounded-3xl overflow-hidden shadow-2xl shadow-black/60 border border-white/5">
+      <div className="relative w-full max-w-5xl flex rounded-3xl overflow-hidden shadow-2xl shadow-black/80 border border-slate-800/80">
 
         {/* ════════════════════════════════════════════════════════════════════
             LEFT PANEL — branding
             ════════════════════════════════════════════════════════════════════ */}
-        <div className="hidden lg:flex lg:w-[52%] flex-col justify-between p-10 bg-gradient-to-br from-primary-700 via-primary-600 to-violet-700 relative overflow-hidden">
-          <div className="absolute -top-20 -right-20 w-64 h-64 bg-white/5 rounded-full" />
-          <div className="absolute -bottom-16 -left-16 w-56 h-56 bg-white/5 rounded-full" />
-          <div className="absolute top-1/2 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+        <div className="hidden lg:flex lg:w-[48%] flex-col justify-between p-10 bg-gradient-to-br from-[#7c3aed] via-[#581c87] to-[#06b6d4] relative overflow-hidden">
+          {/* subtle mesh background overlay */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.08),transparent_40%)]" />
+          <div className="absolute -top-20 -right-20 w-64 h-64 bg-white/5 rounded-full blur-xl" />
+          <div className="absolute -bottom-16 -left-16 w-56 h-56 bg-white/5 rounded-full blur-xl" />
 
           {/* logo */}
           <div className="relative flex items-center gap-3">
-            <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center border border-white/20">
-              <Zap size={20} className="text-white" />
+            <div className="w-10 h-10 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center border border-white/20 shadow-lg shadow-black/10">
+              <Zap size={18} className="text-white fill-white animate-pulse" />
             </div>
-            <span className="text-white font-bold text-xl tracking-tight">TaskFlow</span>
+            <span className="text-white font-display font-bold text-xl tracking-tight">TaskFlow</span>
           </div>
 
           {/* headline */}
-          <div className="relative space-y-5">
+          <div className="relative space-y-6">
             <div>
-              <h1 className="text-3xl font-bold text-white leading-tight">
+              <h1 className="text-3xl font-display font-extrabold text-white leading-tight">
                 Manage your team's<br />
-                work <span className="text-white/70 italic">effortlessly.</span>
+                work <span className="text-cyber-cyan italic drop-shadow-[0_0_8px_rgba(6,182,212,0.4)]">effortlessly.</span>
               </h1>
-              <p className="text-white/60 text-sm mt-3 leading-relaxed max-w-xs">
+              <p className="text-white/70 text-sm mt-3 leading-relaxed max-w-xs">
                 Assign tasks, track progress, and hit every deadline — all in one
                 beautifully simple workspace.
               </p>
@@ -258,7 +259,7 @@ export default function LoginPage() {
                   text-[10px] font-semibold px-2.5 py-1 rounded-full border transition-all duration-300
                   ${selectedRole === 'admin'
                     ? 'bg-primary-500/15 text-primary-300 border-primary-500/30'
-                    : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'}
+                    : 'bg-cyber-cyan/15 text-cyan-300 border-cyber-cyan/30'}
                 `}
               >
                 {selectedRole === 'admin' ? '👑 Admin access' : '👤 Member access'}
@@ -407,8 +408,8 @@ export default function LoginPage() {
                 active:scale-[0.98]
                 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900
                 ${selectedRole === 'admin'
-                  ? 'bg-gradient-to-r from-primary-600 to-violet-600 hover:from-primary-500 hover:to-violet-500 shadow-primary-900/40 hover:shadow-primary-800/50 focus:ring-primary-500/60'
-                  : 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-emerald-900/40 hover:shadow-emerald-800/50 focus:ring-emerald-500/60'}
+                  ? 'bg-gradient-to-r from-primary-600 to-violet-600 hover:from-primary-500 hover:to-violet-500 shadow-primary-950/40 hover:shadow-primary-900/50 focus:ring-primary-500/60'
+                  : 'bg-gradient-to-r from-cyan-400 to-teal-600 hover:from-[#22d3ee] hover:to-teal-500 shadow-cyan-950/40 hover:shadow-cyan-900/50 focus:ring-cyan-400/60'}
               `}
             >
               {loading ? (
@@ -458,7 +459,7 @@ export default function LoginPage() {
               mt-5 p-3.5 rounded-xl border transition-all duration-300
               ${selectedRole === 'admin'
                 ? 'bg-primary-500/5 border-primary-500/20'
-                : 'bg-emerald-500/5 border-emerald-500/20'}
+                : 'bg-cyber-cyan/5 border-cyber-cyan/20'}
             `}
           >
             <p className="text-center text-xs text-slate-500 font-medium mb-2 uppercase tracking-wider">
@@ -474,9 +475,9 @@ export default function LoginPage() {
             ) : (
               <p className="text-xs text-slate-400 text-center">
                 <span className="text-slate-500">Member →</span>{' '}
-                <span className="font-mono text-emerald-400">reyan@taskflow.dev</span>
+                <span className="font-mono text-cyber-cyan">reyan@taskflow.dev</span>
                 {' / '}
-                <span className="font-mono text-emerald-400">Member@1234</span>
+                <span className="font-mono text-cyber-cyan">Member@1234</span>
               </p>
             )}
           </div>

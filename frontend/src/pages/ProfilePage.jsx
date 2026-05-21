@@ -51,8 +51,8 @@ export default function ProfilePage() {
     <div className="max-w-2xl space-y-6">
       {/* Profile info card */}
       <div className="card">
-        <div className="flex items-center gap-4 mb-6 pb-6 border-b border-slate-800">
-          <div className="w-16 h-16 rounded-2xl bg-primary-600 flex items-center justify-center text-white text-2xl font-bold">
+        <div className="flex items-center gap-4 mb-6 pb-6 border-b border-slate-800/60">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-500 to-violet-600 border border-primary-400/20 shadow-lg shadow-primary-900/30 flex items-center justify-center text-white text-2xl font-bold">
             {user?.name?.charAt(0).toUpperCase()}
           </div>
           <div>

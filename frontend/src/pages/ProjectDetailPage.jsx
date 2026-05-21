@@ -83,11 +83,11 @@ export default function ProjectDetailPage() {
     <div className="space-y-5 max-w-[1400px]">
 
       {/* ── Project header ───────────────────────────────────────────────── */}
-      <div className="bg-slate-900 border border-slate-800/60 rounded-2xl p-5 overflow-hidden relative">
+      <div className="card overflow-hidden relative">
         {/* color accent top bar */}
         <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: project.color }} />
         {/* glow */}
-        <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full opacity-5 blur-3xl" style={{ background: project.color }} />
+        <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full opacity-10 blur-3xl transition-all duration-500" style={{ background: project.color }} />
 
         <div className="relative flex items-start gap-4">
           {/* back button */}
@@ -119,19 +119,19 @@ export default function ProjectDetailPage() {
               </p>
             )}
 
-            <div className="flex items-center gap-4 mt-3 text-xs text-slate-500">
-              <span className="flex items-center gap-1.5 bg-slate-800/60 px-2.5 py-1 rounded-lg">
-                <Users size={11} />
+            <div className="flex items-center gap-4 mt-3 text-xs text-slate-400">
+              <span className="flex items-center gap-1.5 bg-slate-950/40 border border-slate-800/40 px-2.5 py-1 rounded-lg text-slate-300">
+                <Users size={11} className="text-cyan-400" />
                 {project.members?.length} members
               </span>
               {project.deadline && (
-                <span className="flex items-center gap-1.5 bg-slate-800/60 px-2.5 py-1 rounded-lg">
-                  <Calendar size={11} />
+                <span className="flex items-center gap-1.5 bg-slate-950/40 border border-slate-800/40 px-2.5 py-1 rounded-lg text-slate-300">
+                  <Calendar size={11} className="text-violet-400" />
                   Due {format(new Date(project.deadline), 'MMM d, yyyy')}
                 </span>
               )}
-              <span className="flex items-center gap-1.5 bg-slate-800/60 px-2.5 py-1 rounded-lg">
-                <CheckSquare size={11} />
+              <span className="flex items-center gap-1.5 bg-slate-950/40 border border-slate-800/40 px-2.5 py-1 rounded-lg text-slate-300">
+                <CheckSquare size={11} className="text-primary-400" />
                 {tasks.length} tasks
               </span>
             </div>
@@ -139,14 +139,18 @@ export default function ProjectDetailPage() {
             {/* progress bar */}
             {tasks.length > 0 && (
               <div className="mt-4 max-w-sm">
-                <div className="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+                <div className="flex items-center justify-between text-xs text-slate-400 mb-1.5">
                   <span>Progress</span>
-                  <span className="font-semibold text-slate-300">{completedPct}%</span>
+                  <span className="font-semibold text-slate-200">{completedPct}%</span>
                 </div>
-                <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div className="h-1.5 bg-slate-950/60 border border-slate-850 rounded-full overflow-hidden">
                   <div
                     className="h-full rounded-full transition-all duration-700"
-                    style={{ width: completedPct + '%', background: project.color }}
+                    style={{
+                      width: completedPct + '%',
+                      background: project.color,
+                      boxShadow: `0 0 8px ${project.color}`,
+                    }}
                   />
                 </div>
               </div>
@@ -158,7 +162,7 @@ export default function ProjectDetailPage() {
             {isAdmin && (
               <button
                 onClick={() => setEditProjectOpen(true)}
-                className="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-sm font-medium rounded-xl px-3.5 py-2 transition-all"
+                className="btn-secondary px-3.5 py-2 text-sm font-semibold active:scale-[0.98]"
               >
                 <Edit2 size={14} /> Edit
               </button>
@@ -166,7 +170,7 @@ export default function ProjectDetailPage() {
             {isAdmin && (
               <button
                 onClick={() => { setEditTask(null); setTaskModalOpen(true); }}
-                className="flex items-center gap-1.5 bg-gradient-to-r from-primary-600 to-violet-600 hover:from-primary-500 hover:to-violet-500 text-white text-sm font-semibold rounded-xl px-3.5 py-2 shadow-lg shadow-primary-900/30 transition-all active:scale-[0.98]"
+                className="btn-primary px-3.5 py-2 text-sm font-semibold shadow-lg shadow-primary-900/20 active:scale-[0.98]"
               >
                 <Plus size={14} /> Add Task
               </button>
@@ -183,7 +187,7 @@ export default function ProjectDetailPage() {
           return (
             <div
               key={col.key}
-              className={`bg-slate-900/60 border border-slate-800/60 border-t-2 ${col.accent} rounded-2xl p-4`}
+              className={`bg-slate-900/40 backdrop-blur-md border border-slate-800/60 border-t-2 ${col.accent} rounded-2xl p-4 shadow-cyber-card`}
             >
               {/* Column header */}
               <div className="flex items-center justify-between mb-4">

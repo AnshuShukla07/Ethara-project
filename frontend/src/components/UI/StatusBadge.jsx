@@ -3,20 +3,20 @@ import React from 'react';
 /* dot colors per status */
 const statusConfig = {
   /* Task statuses */
-  todo:          { label: 'To Do',       className: 'bg-slate-700/80 text-slate-300 border border-slate-600/40',                        dot: 'bg-slate-400' },
-  'in-progress': { label: 'In Progress', className: 'bg-blue-500/15 text-blue-300 border border-blue-500/25',                           dot: 'bg-blue-400 animate-pulse' },
-  completed:     { label: 'Completed',   className: 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/25',                  dot: 'bg-emerald-400' },
+  todo:          { label: 'To Do',       className: 'bg-slate-800/80 text-slate-400 border border-slate-700/40',                        dot: 'bg-slate-500' },
+  'in-progress': { label: 'In Progress', className: 'bg-primary-500/15 text-primary-300 border border-primary-500/25',                  dot: 'bg-primary-400 animate-pulse' },
+  completed:     { label: 'Completed',   className: 'bg-cyber-cyan/15 text-cyan-300 border border-cyber-cyan/25 shadow-[0_0_8px_rgba(6,182,212,0.15)]', dot: 'bg-cyber-cyan' },
   /* Priority */
-  low:           { label: 'Low',         className: 'bg-slate-700/80 text-slate-400 border border-slate-600/40',                        dot: 'bg-slate-400' },
+  low:           { label: 'Low',         className: 'bg-slate-800/80 text-slate-400 border border-slate-700/40',                        dot: 'bg-slate-500' },
   medium:        { label: 'Medium',      className: 'bg-amber-500/15 text-amber-300 border border-amber-500/25',                        dot: 'bg-amber-400' },
   high:          { label: 'High',        className: 'bg-red-500/15 text-red-300 border border-red-500/25',                              dot: 'bg-red-400' },
   /* Project statuses */
-  active:        { label: 'Active',      className: 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/25',                  dot: 'bg-emerald-400' },
+  active:        { label: 'Active',      className: 'bg-cyber-cyan/15 text-cyan-300 border border-cyber-cyan/25 shadow-[0_0_8px_rgba(6,182,212,0.15)]', dot: 'bg-cyber-cyan' },
   'on-hold':     { label: 'On Hold',     className: 'bg-amber-500/15 text-amber-300 border border-amber-500/25',                        dot: 'bg-amber-400' },
-  archived:      { label: 'Archived',    className: 'bg-slate-700/80 text-slate-500 border border-slate-600/40',                        dot: 'bg-slate-500' },
+  archived:      { label: 'Archived',    className: 'bg-slate-800/80 text-slate-500 border border-slate-700/40',                        dot: 'bg-slate-500' },
   /* Roles */
   admin:         { label: 'Admin',       className: 'bg-primary-500/15 text-primary-300 border border-primary-500/25',                  dot: 'bg-primary-400' },
-  member:        { label: 'Member',      className: 'bg-slate-700/80 text-slate-300 border border-slate-600/40',                        dot: 'bg-slate-400' },
+  member:        { label: 'Member',      className: 'bg-slate-800/60 text-slate-300 border border-slate-700/40',                        dot: 'bg-slate-400' },
   /* Overdue */
   overdue:       { label: 'Overdue',     className: 'bg-red-500/15 text-red-300 border border-red-500/25',                              dot: 'bg-red-400 animate-pulse' },
 };

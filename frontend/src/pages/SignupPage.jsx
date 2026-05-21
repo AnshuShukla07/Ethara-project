@@ -35,17 +35,23 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <div className="flex items-center justify-center gap-2.5 mb-8">
-          <div className="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center">
-            <Zap size={20} className="text-white" />
+    <div className="min-h-screen bg-[#030712] flex items-center justify-center p-4 relative overflow-hidden">
+      {/* ── Ambient background glows ── */}
+      <div className="pointer-events-none select-none absolute inset-0 overflow-hidden">
+        <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-[#9333ea]/10 rounded-full blur-[140px]" />
+        <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-[#06b6d4]/10 rounded-full blur-[140px]" />
+      </div>
+
+      <div className="w-full max-w-md relative z-10">
+        <div className="flex items-center justify-center gap-3 mb-8">
+          <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-cyber-cyan rounded-xl flex items-center justify-center shadow-lg shadow-primary-500/25">
+            <Zap size={18} className="text-white fill-white animate-pulse" />
           </div>
-          <span className="font-bold text-white text-2xl">TaskFlow</span>
+          <span className="font-display font-bold text-white text-2xl tracking-tight bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">TaskFlow</span>
         </div>
 
-        <div className="card">
-          <h2 className="text-xl font-bold text-white mb-1">Create your account</h2>
+        <div className="card border-slate-800/80 bg-slate-900/40 backdrop-blur-md shadow-2xl p-6 md:p-8">
+          <h2 className="text-xl font-display font-bold text-white mb-1">Create your account</h2>
           <p className="text-slate-400 text-sm mb-6">Join your team and start managing tasks.</p>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
